@@ -20,7 +20,7 @@ def months_between(start, end):
 
 def choose_action(previous_checksum, incoming_checksum, force=False):
     if previous_checksum is None:
-        return 'LOAD'
-    if force or previous_checksum != incoming_checksum:
-        return 'REPLACE'
-    return 'SKIP'
+        return "LOAD"
+    if previous_checksum == incoming_checksum and not force:
+        return "SKIP"
+    return "REPLACE"
