@@ -19,5 +19,8 @@ def months_between(start, end):
 
 
 def choose_action(previous_checksum, incoming_checksum, force=False):
-    # TODO 1: return LOAD, SKIP or REPLACE.
-    raise NotImplementedError('Implement TODO 1 in the lab manual')
+    if previous_checksum is None:
+        return 'LOAD'
+    if force or previous_checksum != incoming_checksum:
+        return 'REPLACE'
+    return 'SKIP'
